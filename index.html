@@ -42,12 +42,14 @@
             <div class="hud-item"><span>Скорость симуляции</span><b id="hudSimSpeed">1.0×</b></div>
           </div>
 
-          <div class="controls">
+          <!-- ДОБАВЛЕН ID: startControls -->
+          <div class="controls" id="startControls">
             <label class="control"><span>Дата старта: <b id="valDate">0</b> дн.</span><input type="range" id="date" min="0" max="365" value="0" step="1"></label>
             <label class="control"><span>Сила импульса (ΔV): <b id="valPower">3.0</b> км/с</span><input type="range" id="power" min="1" max="8" value="3" step="0.1"></label>
             <label class="control"><span>Направление: <b id="valAngle">0</b>°</span><input type="range" id="angle" min="-180" max="180" value="0" step="1"></label>
             <label class="control"><span>Скорость симуляции: <b id="valSimSpeed">1.0×</b></span><input type="range" id="simSpeed" min="0.1" max="5" value="1" step="0.1"></label>
           </div>
+          <!-- --------------------------------- -->
 
           <div class="correction-panel" id="correctionPanel" style="display:none;">
             <h2>Коррекция курса</h2>
