@@ -59,7 +59,7 @@ h1 { font-size: 20px; margin: 0 0 4px; text-align: center; }
   overflow: hidden; 
   border: 1px solid #1e2a44; 
   position: relative; 
-  touch-action: none; 
+  touch-action: pan-y; /* ВАЖНО: разрешаем пальцу листать страницу вверх/вниз */
 }
 
 #viewport { position: absolute; inset: 0; }
@@ -149,21 +149,22 @@ button:active { transform: scale(0.95); }
 /* =============== АДАПТИВ ДЛЯ МОБИЛЬНЫХ ==================== */
 /* ========================================================= */
 @media (max-width: 980px) {
-  /* Отключаем жесткую фиксацию высоты экрана для телефонов */
+  /* Отключаем фиксированную высоту для всей страницы, чтобы она могла расти и прокручиваться */
   html, body {
     height: auto !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
+    position: relative !important;
   }
 
-  /* Разрешаем контейнеру игры расти вниз */
+  /* Игровой контейнер становится резиновым */
   .game { 
     height: auto !important; 
     min-height: 100vh;
     padding: 6px; 
   }
   
-  /* Сетка превращается в вертикальную ленту */
+  /* Сетка становится колонкой */
   .layout { 
     display: flex; 
     flex-direction: column; 
@@ -173,15 +174,15 @@ button:active { transform: scale(0.95); }
     padding-bottom: 20px;
   }
 
-  /* 3D-сцена сверху, фиксированной высоты */
+  /* 3D-сцена сверху фиксированной высоты */
   .panel-right { 
     order: -1; 
-    height: 350px; 
-    flex-shrink: 0; 
+    height: 300px !important; 
+    flex-shrink: 0 !important; 
     width: 100%;
   }
 
-  /* Панель с кнопками просто идет следом вниз */
+  /* Панель с настройками идет следом */
   .panel-left { 
     overflow-y: visible !important; 
     padding-right: 0; 
@@ -189,16 +190,14 @@ button:active { transform: scale(0.95); }
     height: auto !important;
   }
 
-  /* Крупные ползунки и кнопки для пальцев */
   input[type="range"] { height: 36px; }
   button { padding: 16px; font-size: 16px; }
 
   .hint { display: none; }
 }
 
-/* Очень узкие экраны */
 @media (max-width: 400px) {
-  .panel-right { height: 280px; }
+  .panel-right { height: 250px !important; }
   .start-content { padding: 20px 15px; }
   .start-content h1 { font-size: 22px; }
 }
