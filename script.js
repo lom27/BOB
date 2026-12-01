@@ -33,19 +33,21 @@ const restartBtn = document.getElementById("restartBtn");
 const exitBtn = document.getElementById("exitBtn");
 const backToMenuBtn = document.getElementById("backToMenuBtn");
 
+// Получаем контейнер для стартовых настроек
+const startControlsBox = document.querySelector(".controls");
+
 // ================= Сцена =================
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x000000);
 const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 2000);
 camera.position.set(0, 30, 34);
 
-// Улучшенный рендерер
 const renderer = new THREE.WebGLRenderer({ 
   antialias: true,
   powerPreference: "high-performance"
 });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Четкость на Retina
-renderer.toneMapping = THREE.ACESFilmicToneMapping; // Реалистичное свечение
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.2;
 viewport.appendChild(renderer.domElement);
 
@@ -56,21 +58,18 @@ controls.minDistance = 8;
 controls.maxDistance = 120;
 controls.target.set(0, 0, 0);
 
-// Улучшенный свет
-scene.add(new THREE.AmbientLight(0x556677, 1.2)); // Фоновый свет ярче
-const sunLight = new THREE.PointLight(0xfff2cc, 5.0, 0, 0); // Солнце светит мощнее
+scene.add(new THREE.AmbientLight(0x556677, 1.2));
+const sunLight = new THREE.PointLight(0xfff2cc, 5.0, 0, 0);
 scene.add(sunLight);
 
-// ================= Текстуры (Высокое разрешение) =================
+// ================= Текстуры =================
 function createPlanetTexture(baseColor, noiseColor, type) {
   const canvas = document.createElement("canvas");
-  // Увеличили разрешение до 1024x512
   canvas.width = 1024; canvas.height = 512;
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = baseColor; ctx.fillRect(0, 0, 1024, 512);
   ctx.fillStyle = noiseColor;
   
-  // Детализация шума
   if (type === "earth" || type === "mars") {
     for (let i = 0; i < 300; i++) {
       ctx.beginPath(); 
@@ -83,7 +82,6 @@ function createPlanetTexture(baseColor, noiseColor, type) {
     }
   }
   
-  // Добавляем тени для объема
   const grad = ctx.createLinearGradient(0, 0, 1024, 0);
   grad.addColorStop(0, "rgba(255,255,255,0.3)");
   grad.addColorStop(0.5, "rgba(0,0,0,0)");
@@ -91,7 +89,7 @@ function createPlanetTexture(baseColor, noiseColor, type) {
   ctx.fillStyle = grad; ctx.fillRect(0, 0, 1024, 512);
   
   const tex = new THREE.CanvasTexture(canvas);
-  tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); // Максимальная четкость
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return tex;
 }
 
@@ -107,7 +105,6 @@ const PLANETS = {
 const ZONE_RADIUS_WORLD = 1.8;
 const FUEL_LIMIT = 8.0;
 
-// Солнце
 const sunGeo = new THREE.SphereGeometry(2.2, 64, 64);
 const sunMat = new THREE.MeshBasicMaterial({ color: 0xffee44, map: createPlanetTexture("#ffcc33", "#ff8800", "sun") });
 const sunMesh = new THREE.Mesh(sunGeo, sunMat);
@@ -118,7 +115,6 @@ const coronaMat = new THREE.MeshBasicMaterial({ color: 0xffaa00, transparent: tr
 const coronaMesh = new THREE.Mesh(coronaGeo, coronaMat);
 scene.add(coronaMesh);
 
-// Кольца орбит
 for (const key of Object.keys(PLANETS)) {
   const pl = PLANETS[key];
   const ringGeo = new THREE.RingGeometry(pl.orbit * S - 0.03, pl.orbit * S + 0.03, 128);
@@ -128,7 +124,6 @@ for (const key of Object.keys(PLANETS)) {
   scene.add(ring);
 }
 
-// Планеты
 const planetMeshes = {};
 for (const key of Object.keys(PLANETS)) {
   const pl = PLANETS[key];
@@ -143,7 +138,6 @@ for (const key of Object.keys(PLANETS)) {
   planetMeshes[key] = mesh;
 }
 
-// Зона Марса
 const zoneMesh = new THREE.Mesh(
   new THREE.SphereGeometry(ZONE_RADIUS_WORLD, 24, 24),
   new THREE.MeshBasicMaterial({ color: 0xff6b3d, wireframe: true, transparent: true, opacity: 0.3 })
@@ -257,7 +251,6 @@ scene.add(shipGroup);
   shipGroup.visible = false;
 })();
 
-// Пламя двигателя
 const flameGroup = new THREE.Group();
 shipGroup.add(flameGroup);
 (function buildFlame() {
@@ -269,7 +262,6 @@ shipGroup.add(flameGroup);
   flameGroup.add(cone);
 })();
 
-// След
 const trailMax = 600;
 const trailPositions = new Float32Array(trailMax * 3);
 const trailGeo = new THREE.BufferGeometry();
@@ -407,10 +399,11 @@ function startFlight() {
   shipGroup.visible = true;
   placeShip();
 
-  // СКРЫВАЕМ ПАНЕЛЬ СТАРТОВЫХ НАСТРОЕК
-  document.querySelector('.controls').style.display = "none";
-
+  // === СКРЫВАЕМ НАСТРОЙКИ И ПОКАЗЫВАЕМ КОРРЕКЦИЮ ===
+  if (startControlsBox) startControlsBox.style.display = "none";
   correctionPanel.style.display = "flex";
+  // ==================================================
+
   corrSpeedInput.value = 0;
   valCorrSpeed.textContent = "0.0";
 
@@ -488,10 +481,11 @@ function resetGame() {
   shipGroup.visible = false;
   clearTrail();
   
-  // ВОЗВРАЩАЕМ ПАНЕЛЬ СТАРТОВЫХ НАСТРОЕК
-  document.querySelector('.controls').style.display = "grid";
-  
+  // === ВОЗВРАЩАЕМ НАСТРОЙКИ И ПРЯЧЕМ КОРРЕКЦИЮ ===
+  if (startControlsBox) startControlsBox.style.display = "grid";
   correctionPanel.style.display = "none";
+  // ================================================
+
   updatePlanetMeshes(state.previewDay);
   updateHud();
 }
@@ -629,14 +623,13 @@ function animate() {
   renderer.render(scene, camera);
 }
 
-// Обработчики выбора сложности
 btnEasy.addEventListener("click", () => {
   asteroidCount = 5;
   startScreen.style.display = "none";
   mainGameUI.style.display = "block";
   createAsteroids(asteroidCount);
   resetGame();
-  resize(); // Принудительный ресайз при переключении
+  resize(); 
 });
 
 btnMedium.addEventListener("click", () => {
@@ -657,7 +650,6 @@ btnHard.addEventListener("click", () => {
   resize();
 });
 
-// Обработчики кнопок
 startBtn.addEventListener("click", startFlight);
 resetBtn.addEventListener("click", resetGame);
 
@@ -693,7 +685,6 @@ powerInput.addEventListener("input", updateLabels);
 angleInput.addEventListener("input", updateLabels);
 document.addEventListener("keydown", handleArrowKeys);
 
-// Инициализация
 resize();
 setTimeout(resize, 100);
 setTimeout(resize, 500);
