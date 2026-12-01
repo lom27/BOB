@@ -33,8 +33,8 @@ const restartBtn = document.getElementById("restartBtn");
 const exitBtn = document.getElementById("exitBtn");
 const backToMenuBtn = document.getElementById("backToMenuBtn");
 
-// Получаем контейнер для стартовых настроек
-const startControlsBox = document.querySelector(".controls");
+// Находим блок с ползунками по ID, который мы добавили в HTML
+const startControlsBox = document.getElementById("startControls");
 
 // ================= Сцена =================
 const scene = new THREE.Scene();
@@ -42,10 +42,7 @@ scene.background = new THREE.Color(0x000000);
 const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 2000);
 camera.position.set(0, 30, 34);
 
-const renderer = new THREE.WebGLRenderer({ 
-  antialias: true,
-  powerPreference: "high-performance"
-});
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.2;
@@ -399,10 +396,12 @@ function startFlight() {
   shipGroup.visible = true;
   placeShip();
 
-  // === СКРЫВАЕМ НАСТРОЙКИ И ПОКАЗЫВАЕМ КОРРЕКЦИЮ ===
-  if (startControlsBox) startControlsBox.style.display = "none";
+  // === СКРЫВАЕМ СТАРТОВЫЕ ПОЛЗУНКИ И ПОКАЗЫВАЕМ КОРРЕКЦИЮ ===
+  if (startControlsBox) {
+    startControlsBox.style.display = "none";
+  }
   correctionPanel.style.display = "flex";
-  // ==================================================
+  // ==========================================================
 
   corrSpeedInput.value = 0;
   valCorrSpeed.textContent = "0.0";
@@ -481,10 +480,12 @@ function resetGame() {
   shipGroup.visible = false;
   clearTrail();
   
-  // === ВОЗВРАЩАЕМ НАСТРОЙКИ И ПРЯЧЕМ КОРРЕКЦИЮ ===
-  if (startControlsBox) startControlsBox.style.display = "grid";
+  // === ВОЗВРАЩАЕМ СТАРТОВЫЕ ПОЛЗУНКИ И ПРЯЧЕМ КОРРЕКЦИЮ ===
+  if (startControlsBox) {
+    startControlsBox.style.display = "grid";
+  }
   correctionPanel.style.display = "none";
-  // ================================================
+  // ========================================================
 
   updatePlanetMeshes(state.previewDay);
   updateHud();
