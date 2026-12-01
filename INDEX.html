@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Перелёт Земля — Марс (3D)</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="libs/three.min.js"></script>
+  <script src="libs/OrbitControls.js"></script>
+</head>
+<body>
+  <div class="game">
+    <!-- ЗАСТАВКА -->
+    <div id="startScreen">
+      <!-- Фоновое изображение -->
+      <img src="background.jpg" alt="Космический шаттл" class="bg-image">
+      
+      <div class="start-content">
+        <h1>Перелёт Земля — Марс</h1>
+        <p>Выберите уровень сложности</p>
+        <div class="difficulty-buttons">
+          <button id="btnEasy" class="diff-btn easy">Легкий</button>
+          <button id="btnMedium" class="diff-btn medium">Средний</button>
+          <button id="btnHard" class="diff-btn hard">Тяжелый</button>
+        </div>
+        <p class="start-hint">Чем выше сложность, тем больше астероидов на пути.</p>
+      </div>
+    </div>
+
+    <!-- Основной интерфейс -->
+    <div id="mainGameUI" style="display: none;">
+      <h1>Перелёт Земля — Марс</h1>
+      <p class="subtitle">Учебная упрощённая 3D-модель. Не настоящий расчёт космического полёта.</p>
+
+      <div class="layout">
+        <div class="panel-left">
+          <div class="hud">
+            <div class="hud-item"><span>Время полёта</span><b id="hudTime">0 дн.</b></div>
+            <div class="hud-item"><span>Скорость</span><b id="hudSpeed">0 км/с</b></div>
+            <div class="hud-item"><span>Остаток топлива</span><b id="hudDv">8.0 ед.</b></div>
+            <div class="hud-item"><span>Статус</span><b id="hudStatus">Готов к запуску</b></div>
+            <div class="hud-item"><span>Скорость симуляции</span><b id="hudSimSpeed">1.0×</b></div>
+          </div>
+
+          <div class="controls">
+            <label class="control"><span>Дата старта: <b id="valDate">0</b> дн.</span><input type="range" id="date" min="0" max="365" value="0" step="1"></label>
+            <label class="control"><span>Сила импульса (ΔV): <b id="valPower">3.0</b> км/с</span><input type="range" id="power" min="1" max="8" value="3" step="0.1"></label>
+            <label class="control"><span>Направление: <b id="valAngle">0</b>°</span><input type="range" id="angle" min="-180" max="180" value="0" step="1"></label>
+            <label class="control"><span>Скорость симуляции: <b id="valSimSpeed">1.0×</b></span><input type="range" id="simSpeed" min="0.1" max="5" value="1" step="0.1"></label>
+          </div>
+
+          <div class="correction-panel" id="correctionPanel" style="display:none;">
+            <h2>Коррекция курса</h2>
+            <label class="control"><span>Импульс скорости: <b id="valCorrSpeed">0.0</b> км/с</span><input type="range" id="corrSpeed" min="-2" max="2" value="0" step="0.1"></label>
+            <button id="applyCorrBtn">Применить коррекцию</button>
+          </div>
+
+          <div class="buttons">
+            <button id="startBtn">Запуск</button>
+            <button id="resetBtn">Заново</button>
+          </div>
+          
+          <!-- Кнопка выхода на главную -->
+          <button id="exitBtn" style="background: #555; margin-top: 10px;">На главную</button>
+
+          <p class="hint">
+            До старта: ← → — угол, ↑ ↓ — сила, Shift + ← → — дата, Enter — запуск.
+            В полёте: ← → — импульс, C — применить, P — пауза. Мышь — вращение камеры.
+          </p>
+        </div>
+
+        <div class="panel-right">
+          <div class="canvas-wrap">
+            <div id="viewport"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЭКРАН ЗАВЕРШЕНИЯ ИГРЫ -->
+    <div id="gameOverScreen" style="display: none;">
+      <div class="game-over-content">
+        <h2 id="gameResultTitle">Победа!</h2>
+        <p id="gameResultText">Вы успешно долетели до Марса.</p>
+        <button id="restartBtn">Начать заново</button>
+        <button id="backToMenuBtn" style="background: #555; margin-top: 10px;">На главную</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
