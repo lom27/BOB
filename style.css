@@ -6,9 +6,9 @@ body {
   background: #070b18; 
   color: #e8eefc; 
   height: 100vh;
-  height: 100dvh; /* Динамическая высота для мобильных браузеров */
+  height: 100dvh; 
   overflow: hidden; 
-  overscroll-behavior: none; /* Убирает эффект "отскока" при скролле */
+  overscroll-behavior: none; 
 }
 
 .game { 
@@ -75,7 +75,6 @@ h1 { font-size: 20px; margin: 0 0 4px; text-align: center; }
 .control { display: block; background: #101a30; border: 1px solid #1e2a44; border-radius: 8px; padding: 8px; }
 .control span { display: block; font-size: 12px; margin-bottom: 4px; }
 
-/* УВЕЛИЧИВАЕМ ПОЛЗУНКИ ДЛЯ ПАЛЬЦЕВ */
 input[type="range"] { 
   width: 100%; 
   height: 32px; 
@@ -150,51 +149,56 @@ button:active { transform: scale(0.95); }
 /* =============== АДАПТИВ ДЛЯ МОБИЛЬНЫХ ==================== */
 /* ========================================================= */
 @media (max-width: 980px) {
-  /* Разрешаем прокрутку всей страницы на телефоне */
-  body {
-    overflow-y: auto !important; 
+  /* Отключаем жесткую фиксацию высоты экрана для телефонов */
+  html, body {
     height: auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
   }
 
-  .game { padding: 6px; height: auto; min-height: 100vh; }
+  /* Разрешаем контейнеру игры расти вниз */
+  .game { 
+    height: auto !important; 
+    min-height: 100vh;
+    padding: 6px; 
+  }
   
+  /* Сетка превращается в вертикальную ленту */
   .layout { 
     display: flex; 
     flex-direction: column; 
-    gap: 8px; 
-    padding-bottom: 10px; 
-    height: auto;
+    gap: 10px; 
+    height: auto !important;
+    overflow: visible !important; 
+    padding-bottom: 20px;
   }
 
-  /* 3D-сцена сверху, высота 300px */
+  /* 3D-сцена сверху, фиксированной высоты */
   .panel-right { 
     order: -1; 
-    height: 300px; 
+    height: 350px; 
     flex-shrink: 0; 
     width: 100%;
   }
 
-  /* Панель с кнопками становится обычным блоком */
+  /* Панель с кнопками просто идет следом вниз */
   .panel-left { 
-    overflow-y: visible; 
+    overflow-y: visible !important; 
     padding-right: 0; 
     gap: 8px;
-    height: auto;
+    height: auto !important;
   }
 
-  /* Крупные ползунки для точного попадания пальцем */
+  /* Крупные ползунки и кнопки для пальцев */
   input[type="range"] { height: 36px; }
-  
-  /* Кнопки крупные */
   button { padding: 16px; font-size: 16px; }
 
-  /* Убираем лишние тексты (подсказки), чтобы не загромождать */
   .hint { display: none; }
 }
 
-/* Очень узкие экраны (например, старые смартфоны) */
+/* Очень узкие экраны */
 @media (max-width: 400px) {
-  .panel-right { height: 250px; }
+  .panel-right { height: 280px; }
   .start-content { padding: 20px 15px; }
   .start-content h1 { font-size: 22px; }
 }
